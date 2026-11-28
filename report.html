@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ridgeline network – data check, 1 March to 11 April 2025</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  :root {
+    --ink: #1f2430; --muted: #646d7c; --rule: #ddd8cb; --paper: #fffdf8;
+    --drop: #9f3d26; --drop-bg: #f5e2da; --fix: #7f5c0c; --fix-bg: #f4e9cc;
+    --ok: #a3abb7; --visit: #9f3d26; --real: #2d5a4a;
+  }
+  * { box-sizing: border-box; }
+  html { background: #e9e7e1; }
+  body {
+    margin: 18px auto; width: 186mm; padding: 9mm 9mm 8mm;
+    background: var(--paper); color: var(--ink);
+    font: 8.9pt/1.38 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    box-shadow: 0 1px 6px rgba(0,0,0,.12);
+  }
+  @media print {
+    html { background: none; }
+    body { margin: 0; width: auto; padding: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  h1, h2, h3 { font-family: Georgia, "Iowan Old Style", Charter, "Times New Roman", serif; font-weight: normal; margin: 0; }
+  .kicker { font-size: 7.2pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+  h1 { font-size: 18.5pt; letter-spacing: -.01em; margin-top: 1px; }
+
+  .answers { display: grid; grid-template-columns: 1fr 1fr 124px; margin: 8px 0 10px; }
+  .ans { padding: 0 11px 0 0; }
+  .ans + .ans { padding-left: 11px; border-left: 1px solid var(--rule); }
+  .q { font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .num { font-family: Georgia, serif; color: var(--visit); font-size: 11pt; margin-right: 3px; letter-spacing: 0; }
+  .ans h2 { font-size: 12.6pt; line-height: 1.2; margin: 2px 0 3px; }
+  .ans p { margin: 0; }
+  .map { justify-self: end; align-self: start; }
+  .map text { font: 6.6pt "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+  .map .lbl { fill: var(--muted); font-size: 6pt; }
+
+  h3 { font-size: 10.4pt; margin-bottom: 3px; }
+  h3 small { font: 7.2pt "Segoe UI", system-ui, sans-serif; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 7.9pt; table-layout: fixed; }
+  col.c-st { width: 30%; } col.c-t { width: 11.5%; } col.c-h { width: 9%; } col.c-p { width: 9%; }
+  col.c-w { width: 7.5%; } col.c-r { width: 12.5%; } col.c-s { width: 6%; } col.c-gap { width: 14.5%; }
+  th { font-weight: 600; font-size: 6.8pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+       text-align: left; padding: 0 3px 2px; border-bottom: 1px solid var(--ink); }
+  td { padding: 3px 3px; border-bottom: 1px solid var(--rule); vertical-align: middle; white-space: nowrap; }
+  td.st b { font-weight: 600; margin-right: 5px; }
+  td.st span { color: var(--muted); }
+  .ok { color: var(--ok); }
+  .tag { display: inline-block; border-radius: 2px; padding: 0 4px; font-size: 7.3pt; line-height: 1.5; }
+  .drop { background: var(--drop-bg); color: var(--drop); }
+  .fix { background: var(--fix-bg); color: var(--fix); }
+  .real { color: var(--real); }
+  tr.visit td { background: #faefe9; }
+  .visitmark { color: #fff; background: var(--visit); border-radius: 2px; padding: 0 3px; font-weight: 600; font-size: 6.6pt; margin-left: 4px; letter-spacing: .04em; }
+  .legend { font-size: 7.2pt; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; gap: 10px; }
+  .legend .tag { font-size: 7pt; }
+
+  .lower { display: grid; grid-template-columns: 1.08fr 1fr; gap: 13px; margin-top: 10px; }
+  .plan { border: 1.5px solid var(--visit); border-radius: 3px; padding: 7px 10px 7px; }
+  .plan h3 { color: var(--visit); }
+  ol, ul { margin: 0; padding-left: 15px; }
+  li { margin-bottom: 3px; }
+  li b { font-weight: 600; }
+  .why { margin-top: 5px; padding-top: 4px; border-top: 1px dashed var(--rule); }
+  .side h3 + ul { margin-bottom: 8px; }
+  .quote { font-family: Georgia, serif; font-style: italic; }
+  .id { font-family: "Segoe UI", system-ui, sans-serif; font-size: .9em; font-style: normal; letter-spacing: .01em; }
+  .foot { margin-top: 9px; padding-top: 4px; border-top: 1px solid var(--ink); font-size: 7.1pt; color: var(--muted);
+          display: flex; justify-content: space-between; gap: 14px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <div class="kicker">Ridgeline Schools Weather Network · data check</div>
+    <h1>Two decisions for Monday</h1>
+  </div>
+  <div class="kicker" style="text-align:right">8 stations · 1 March – 11 April 2025<br>48,170 ten-minute records checked</div>
+</div>
+
+<div class="answers">
+  <div class="ans">
+    <div class="q"><span class="num">1</span>Is the data good enough for the spring summary?</div>
+    <h2>Yes, once five stretches are left out.</h2>
+    <p>97 of every 100 readings can be used: 90 as they are, 7 after a correction we have already worked out. Leave out the five red items in the table below.</p>
+  </div>
+  <div class="ans">
+    <div class="q"><span class="num">2</span>Where should the technician go?</div>
+    <h2><span class="id">S04</span>, Foothills Community Garden.</h2>
+    <p>Its thermometer reads up to 6 °C too warm on sunny days, and the error grows each week. It is the only fault that is still happening, looks like ordinary weather, and cannot be fixed from here.</p>
+  </div>
+  <svg class="map" viewBox="0 0 112 150" width="118" aria-label="Map of the eight stations, S04 highlighted">
+    <rect x="0.5" y="0.5" width="111" height="149" fill="none" stroke="#ddd8cb"/>
+    <text x="4" y="10" class="lbl">← mountains</text>
+    <g transform="translate(8,15) scale(0.82)">
+      <circle cx="8" cy="92" r="3.4" fill="#a3abb7"/><text x="14" y="95">S01</text>
+      <circle cx="39" cy="75" r="3.4" fill="#7f5c0c"/><text x="45" y="78">S02</text>
+      <circle cx="47" cy="58" r="3.4" fill="#9f3d26" opacity=".5"/><text x="53" y="61">S03</text>
+      <circle cx="47" cy="109" r="7.5" fill="none" stroke="#9f3d26" stroke-width="1.6"/>
+      <circle cx="47" cy="109" r="3.8" fill="#9f3d26"/><text x="20" y="113" style="font-weight:700;fill:#9f3d26">S04</text>
+      <circle cx="71" cy="109" r="3.4" fill="#9f3d26" opacity=".5"/><text x="77" y="112">S05</text>
+      <circle cx="69" cy="152" r="3.4" fill="#7f5c0c"/><text x="75" y="155">S06</text>
+      <circle cx="59" cy="6" r="3.4" fill="#7f5c0c"/><text x="65" y="9">S07</text>
+      <circle cx="88" cy="32" r="3.4" fill="#9f3d26" opacity=".5"/><text x="80" y="46">S08</text>
+    </g>
+    <line x1="6" y1="143" x2="24" y2="143" stroke="#1f2430"/><text x="27" y="145" class="lbl">20 km</text>
+  </svg>
+</div>
+
+<h3>What to use, station by station <small>· the spring summary should follow this table</small></h3>
+<table>
+  <colgroup><col class="c-st"><col class="c-t"><col class="c-h"><col class="c-p"><col class="c-w"><col class="c-r"><col class="c-s"><col class="c-gap"></colgroup>
+  <tr><th>Station</th><th>Temperature</th><th>Humidity</th><th>Pressure</th><th>Wind</th><th>Rain</th><th>Sun</th><th>Time &amp; gaps</th></tr>
+  <tr><td class="st"><b>S01</b><span>Saddle Ridge Hut</span></td>
+    <td class="real">ok *</td><td class="ok">ok</td><td class="ok">ok</td><td class="real">ok *</td><td class="real">ok *</td><td class="ok">ok</td><td class="ok">ok</td></tr>
+  <tr><td class="st"><b>S02</b><span>North Mesa School</span></td>
+    <td class="ok">ok</td><td class="ok">ok</td><td><span class="tag fix">−6.7 hPa</span></td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td></tr>
+  <tr><td class="st"><b>S03</b><span>Valley Library</span></td>
+    <td><span class="tag drop">18–21 Mar</span></td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td></tr>
+  <tr class="visit"><td class="st"><b>S04</b><span>Foothills Community Garden</span><span class="visitmark">visit</span></td>
+    <td><span class="tag drop">from 9 Mar</span></td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td><span class="tag drop">23 Mar–2 Apr</span></td><td class="ok">ok</td><td class="ok">ok</td></tr>
+  <tr><td class="st"><b>S05</b><span>Eastside Rec Centre</span></td>
+    <td class="ok">ok</td><td><span class="tag drop">7–11 Mar</span></td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td><span class="tag fix">map position</span></td></tr>
+  <tr><td class="st"><b>S06</b><span>South Hills Fire Station</span></td>
+    <td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td><span class="tag fix">clock +6 h</span></td></tr>
+  <tr><td class="st"><b>S07</b><span>Riverbend Farm</span></td>
+    <td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td><span class="tag fix">× 3.6</span></td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td></tr>
+  <tr><td class="st"><b>S08</b><span>Plains Grange Hall</span></td>
+    <td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td class="ok">ok</td><td><span class="tag drop">16–18 Mar</span></td></tr>
+</table>
+<div class="legend">
+  <span><span class="tag drop">red</span> leave out &nbsp;·&nbsp; <span class="tag fix">amber</span> already corrected (S02 from 21 Mar, S06 from 24 Mar, S07 from 26 Mar; S08’s 5 April arrived twice and the copy is removed)</span>
+</div>
+<div class="legend"><span class="real">* S01 is 1,300 m higher than the rest: being colder and windier is real. On snowy days its rain totals are right but the timing is rough.</span>
+  <span>S03 also has 4 single impossible readings, removed.</span></div>
+
+<div class="lower">
+  <div class="plan">
+    <h3>One hour at <span class="id">S04</span>, in this order</h3>
+    <ol>
+      <li><b>Look before touching (5 min).</b> Photograph the white shield around the thermometer. Is there fresh paint on or inside its slats? Is it upright, vents open, and clear of the newly painted fence and post? The warm readings grew after the repaint on 15 March.</li>
+      <li><b>Measure (10 min).</b> Hang a hand thermometer in the shade beside the shield and compare it with the logger after 10 minutes. On a sunny day expect the logger to read several degrees high.</li>
+      <li><b>Fix (20 min).</b> Clean the shield or fit a spare, an arm’s length from the fence, vents clear.</li>
+      <li><b>Rain gauge (15 min).</b> Check the funnel is clear, fit a mesh leaf guard, pour in a measured cup of water and check the logger counts it.</li>
+      <li><b>Before leaving (5 min).</b> Check the logger clock is set to UTC.</li>
+    </ol>
+    <div class="why"><b>Why not S03, the runner-up?</b> Its thermometer is failing too, but loudly (a three-day flat line, readings of 85 °C), so its bad values are easy to remove. S04’s error looks like warm weather and would quietly lift the summary’s warmest days.</div>
+  </div>
+  <div class="side">
+    <h3>Fixes that need no technician</h3>
+    <ul>
+      <li><b>S06</b>: set the logger clock back to UTC. It has kept local time since the battery swap on 24 March.</li>
+      <li><b>S07</b>: tell the logger the new anemometer reports metres per second.</li>
+      <li><b>S02</b>: calibrate the replacement pressure board when the kit is free.</li>
+      <li><b>S08</b>: ask whether the logger keeps a memory card; the missing 16–18 March may be on it.</li>
+      <li><b>S05</b>: correct the latitude in the station list to 39.754. <b>S03</b>: order a new thermometer for its next routine check.</li>
+    </ul>
+    <h3>Where the notebook misled us</h3>
+    <ul>
+      <li><span class="quote">“<span class="id">S03</span> all good”</span>: its thermometer was stuck for three days between the two checks.</li>
+      <li><span class="quote">“<span class="id">S02</span> pressure a bit off”</span>: it matched its neighbours until the board was swapped. The swap caused the problem.</li>
+      <li><span class="quote">“<span class="id">S06</span> clock showed the right time”</span>: right for local time, but the data is meant to be in UTC.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="foot">
+  <div><b>How this was checked.</b> Clocks were first set right with each station’s own GPS time. Then every reading was compared with the other seven stations at the same moment. All 22 findings, each with its evidence, are in flags.csv.</div>
+  <div style="white-space:nowrap;text-align:right">All times UTC. Local time = UTC − 6 h<br>(UTC − 7 h before 9 March).</div>
+</div>
+
+</body>
+</html>
