@@ -1,0 +1,6 @@
+# No third-party packages are needed.
+# The checker uses only the Python standard library (Python 3.8 or newer):
+#   argparse, bisect, collections, csv, dataclasses, datetime, math, os,
+#   shutil, statistics, sys, tempfile
+# This file is kept so that `pip install -r requirements.txt` works and so a
+# package can be added later without changing the run scripts.

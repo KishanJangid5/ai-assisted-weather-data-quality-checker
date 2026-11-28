@@ -1,0 +1,15 @@
+# the data pack must not be committed
+ridgeline_data_pack*/
+data/
+gps/
+stations.csv
+maintenance_log.md
+*.nmea
+*.zip
+
+# python / tools
+__pycache__/
+*.pyc
+.claude/
+.vscode/
+.idea/
