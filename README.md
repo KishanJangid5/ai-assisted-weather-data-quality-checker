@@ -1,5 +1,5 @@
-Full name: <YOUR FULL NAME>
-Email: <YOUR EMAIL>
+Full name: Kishan Jangid
+Email: jangidkishan030@gmail.com
 Video: <UNLISTED YOUTUBE OR DRIVE LINK>
 Run: python check.py <path-to-data-pack>
 
