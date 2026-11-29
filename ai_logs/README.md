@@ -1,10 +1,7 @@
-# ai_logs
+# AI Conversation Logs
 
-The brief asks for **complete, untidied exports of every AI chat, from the first prompt on**,
-including dead ends. Put them in this folder before submitting:
+This folder contains the AI conversation records used during the development of the Ridgeline Weather Data Quality Checker.
 
-- The Claude Code session this project was built in. Export the full transcript from the
-  Claude desktop app and save it here (for example `claude-code-session.md` or `.pdf`).
-- Any other chats you used (ChatGPT / Gemini share links in a `links.md`, PDFs, Copilot JSON).
+- `claude-code-session.md` - Claude Code session transcript documenting the project development.
 
-Do not edit them. Messy is fine - the reviewers want to see how the work developed.
+Additional AI conversation exports are included here if applicable.
