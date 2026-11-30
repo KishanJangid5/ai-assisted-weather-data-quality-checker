@@ -1,6 +1,6 @@
 Full name: Kishan Jangid
 Email: jangidkishan030@gmail.com
-Video: <UNLISTED YOUTUBE OR DRIVE LINK>
+Video: https://drive.google.com/drive/folders/1XAwxEhqPNUa5qFufx2BgqlfAheXWBeTd?usp=drive_link
 Run: python check.py <path-to-data-pack>
 
 # Ridgeline data-pack checker
