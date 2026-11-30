@@ -4,7 +4,6 @@ jangidkishan030@gmail.com
 https://drive.google.com/file/d/1jP31RC6HE8HmhhnPulyWsWYWzQnfSfb/view
 Run: python check.py <path-to-data-pack>
 
-
 # Ridgeline data-pack checker
 
 Reads a Ridgeline-format weather data pack (`stations.csv`, `data/Sxx.csv`, `gps/Sxx.nmea`)
