@@ -1,162 +1,277 @@
 Kishan Jangid
-jangidkishan030@gmail.com
-[https://drive.google.com/file/d/1jP31RC6HE8HmhhnPulyWsWYWzQnfSfb/view](https://drive.google.com/drive/folders/1XAwxEhqPNUa5qFufx2BgqlfAheXWBeTd?usp=drive_link)
-Run: python check.py <path-to-data-pack>
+[jangidkishan030@gmail.com](mailto\:jangidkishan030@gmail.com)
+[https://drive.google.com/file/d/1jP31RC6HE8HmhhnPulyWsWYWzQnfSfb/view](https://drive.google.com/file/d/1jP31RC6HE8HmhhnPulyWsWYWzQnfSfb/view)
+Run: `python check.py <path-to-data-pack>`
 
-# Ridgeline data-pack checker
+# 🌦️ AI-Assisted Weather Station Data Quality Checker
 
-Reads a Ridgeline-format weather data pack (`stations.csv`, `data/Sxx.csv`, `gps/Sxx.nmea`)
-and writes **`flags.csv`** into the folder you run it from: one row per problem, each with
-an action (`exclude`, `correct`, `keep`) and one sentence of evidence.
+**An evidence-driven Python system for detecting, investigating, and classifying weather station data-quality issues.**
 
-| File | What it is |
-|---|---|
-| `check.py` | the checker (entry point) |
-| `qc/` | the checks, one module per stage |
-| `flags.csv` | output for the supplied pack (22 rows) |
-| `report.html` | one-page network health report for the coordinator (A4, print from the browser) |
-| `DECISIONS.md` | the five written answers (written by me, not AI) |
-| `tests/` | regression test and a fault-injection test for unseen packs |
-| `run.ps1`, `run.sh` | one-step setup + run (installs Python if it is missing) |
-| `ai_logs/` | complete AI chat exports |
 
-The data pack itself is **not** in this repository (see `.gitignore`).
+
+\
+
+
+> **Project focus:** Data quality · Python engineering · Weather data analysis · Evidence-based decisions · AI-assisted research
 
 ---
 
-## 1. Install and run
+## 📌 Project overview
 
-### Dependencies
+Weather station networks can produce unreliable readings because of sensor failures, incorrect timestamps, metadata errors, environmental interference, and communication problems.
 
-| Need | Version | Notes |
-|---|---|---|
-| Python | 3.8 or newer (tested on 3.12.10) | the only requirement |
-| Third-party packages | **none** | standard library only: `argparse`, `bisect`, `collections`, `csv`, `dataclasses`, `datetime`, `math`, `os`, `shutil`, `statistics`, `sys`, `tempfile` |
+This project analyses a Ridgeline-format weather data pack and identifies suspicious observations across multiple stations.
 
-`requirements.txt` exists but lists no packages, so `pip install -r requirements.txt` does nothing.
+Instead of simply marking readings as wrong, the checker assigns each issue an action:
 
-### Easiest: the run scripts (download what is missing, then run)
+| Action       | Meaning                                      |
+| ------------ | -------------------------------------------- |
+| 🔴 `exclude` | Data should not be trusted for analysis      |
+| 🟡 `correct` | A correction is supported by evidence        |
+| 🟢 `keep`    | Unusual data is valid and should be retained |
 
-Windows (PowerShell), from the folder where you want `flags.csv`:
+Every flag includes a sentence explaining the evidence behind the decision.
+
+## 📊 Results at a glance
+
+| Metric                                 |  Result |
+| -------------------------------------- | ------: |
+| Weather stations analysed              |       8 |
+| Records processed                      |  48,170 |
+| Flags generated                        |      22 |
+| Exclude decisions                      |      10 |
+| Correct decisions                      |       5 |
+| Keep decisions                         |       7 |
+| Expected test flags detected           | 37 / 37 |
+| Unexpected flags on original test pack |       0 |
+
+*Results are from the supplied Ridgeline data pack and the project's current test suite.*
+
+## ⚙️ How it works
+
+The checker follows an ordered quality-control pipeline. Time corrections happen first because later checks depend on comparing stations at the same moment.
+
+```mermaid
+flowchart TD
+    A["Weather Data Pack"] --> B["Data Loading"]
+    B --> C["Time & GPS Checks"]
+    C --> D["Metadata Validation"]
+    D --> E["Single-Station Checks"]
+    E --> F["Neighbour Comparison"]
+    F --> G["Evidence Evaluation"]
+    G --> H["Action Classification"]
+    H --> I["flags.csv"]
+    H --> J["report.html"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#111827
+    style I fill:#dcfce7,stroke:#16a34a,color:#111827
+    style J fill:#dcfce7,stroke:#16a34a,color:#111827
+```
+
+## 🔍 What does the checker detect?
+
+| Category                 | Examples of checks                                                     |
+| ------------------------ | ---------------------------------------------------------------------- |
+| Time quality             | Duplicate records, GPS clock offsets, solar timing, missing periods    |
+| Metadata                 | Incorrect station position, elevation mismatch, GPS quality            |
+| Single-station anomalies | Impossible values, error codes, spikes, frozen sensors                 |
+| Neighbour comparison     | Pressure steps, temperature shifts, wind unit errors                   |
+| Environmental issues     | Blocked rain gauges, sunlight sensor problems, heated shields          |
+| Data preservation        | Valid high-altitude conditions, snow, and genuine local weather events |
+
+\<details> \<summary>\<strong>Explore the technical detection methods\</strong>\</summary>
+
+**1. Time and GPS**
+
+- Compare logger timestamps against valid GPS `$GPRMC` records.
+- Detect constant clock offsets and backward clock jumps.
+- Use solar timing as an additional source of evidence.
+- Identify duplicate records and significant data gaps.
+
+**2. Metadata**
+
+- Compare GPS positions against station metadata.
+- Check elevation and atmospheric pressure consistency.
+- Evaluate GPS checksum failure rates.
+
+**3. Single-station checks**
+
+- Identify physically impossible values and known sensor error codes.
+- Detect sudden spikes that immediately return to normal.
+- Find flat-line readings while neighbouring stations continue changing.
+
+**4. Neighbour comparisons**
+
+- Detect sudden pressure and temperature offsets.
+- Identify possible wind-speed unit conversion errors.
+- Investigate humidity saturation and suspicious rainfall.
+- Compare sunlight readings against expected solar conditions.
+
+**5. Protecting valid observations**
+
+The checker also avoids automatically rejecting unusual but legitimate readings, such as high-altitude temperature differences and snow-related precipitation.
+
+Thresholds and their reasoning are maintained in `qc/config.py`.
+
+\</details>
+
+## 🧠 AI-assisted research and development
+
+AI was used as a supporting tool throughout the research and development process.
+
+The objective was not to blindly accept generated code or conclusions, but to use AI to explore technical approaches, investigate possible causes, and accelerate development.
+
+| Area                  | How AI was used                                                       |
+| --------------------- | --------------------------------------------------------------------- |
+| Research              | Explored data-quality concepts and possible causes of anomalies       |
+| Technical development | Assisted with implementation, code exploration, and debugging         |
+| Problem-solving       | Helped investigate alternative approaches and edge cases              |
+| Evaluation            | Suggestions were checked against actual observations and test results |
+| Final decisions       | I evaluated the evidence and determined the final QC actions          |
+
+**Tools used:** ChatGPT and Claude Code.
+
+**My engineering approach:**
+
+AI-assisted research → Independent evidence evaluation → Human-led decisions → Testing and validation.
+
+The final classifications and written engineering decisions were based on the data and supporting evidence, not simply on AI suggestions.
+
+See `ai_logs/` for the included development records and `DECISIONS.md` for my written reasoning.
+
+## 🧪 Testing and validation
+
+The project includes regression testing against the supplied data pack and fault-injection testing using additional synthetic faults.
+
+**Current test result: 37/37 expected flags detected, with zero unexpected flags on the original test pack.**
+
+The fault-injection test introduces 13 additional faults, including:
+
+- Logger clock reset
+- Sudden pressure step
+- Incorrect wind-speed units
+- Frozen temperature sensor
+- Saturated humidity readings
+- Duplicate data
+- Extended data gaps
+- Incorrect GPS longitude
+- Blocked rain gauge and rainfall dump
+- Sun-heated sensor shield
+- Covered sunlight sensor
+- Sensor error code
+
+Run the tests:
+
+```bash
+python tests/test_checker.py path/to/ridgeline_data_pack
+```
+
+## 🚀 Getting started
+
+### Requirements
+
+- Python 3.8 or newer
+- No third-party Python packages required
+- Windows, macOS, or Linux
+
+### Option 1: Run directly
+
+```bash
+python check.py path/to/ridgeline_data_pack
+```
+
+To specify another output file:
+
+```bash
+python check.py path/to/ridgeline_data_pack -o out.csv
+```
+
+### Option 2: Use the setup scripts
+
+**Windows PowerShell**
 
 ```powershell
 .\run.ps1 C:\path\to\ridgeline_data_pack
 ```
 
-macOS / Linux:
+**macOS / Linux**
 
 ```bash
 chmod +x run.sh
 ./run.sh /path/to/ridgeline_data_pack
 ```
 
-The scripts find Python 3.8+. If it is missing, they install it (`winget` on Windows;
-`brew`, `apt` or `dnf` on Mac/Linux). They then install anything in `requirements.txt`
-(nothing today) and run the checker. If PowerShell refuses to run scripts, use
-`powershell -ExecutionPolicy Bypass -File .\run.ps1 C:\path\to\pack` for that one run.
+The scripts check for Python 3.8+ and install it if necessary using the supported system package manager. They then run the checker.
 
-### Directly
+## 📁 Project structure
 
-```bash
-python check.py path/to/ridgeline_data_pack            # writes ./flags.csv
-python check.py path/to/ridgeline_data_pack -o out.csv # another file name
+```text
+├── check.py
+├── qc/
+│   ├── config.py
+│   ├── io.py
+│   ├── timecheck.py
+│   ├── metadata.py
+│   ├── single.py
+│   ├── neighbours.py
+│   ├── solar.py
+│   └── flags.py
+├── tests/
+│   ├── test_checker.py
+│   └── inject_faults.py
+├── ai_logs/
+├── DECISIONS.md
+├── EVIDENCE.md
+├── report.html
+├── flags.csv
+├── requirements.txt
+├── run.ps1
+├── run.sh
+└── README.md
 ```
 
-A run takes about 5 seconds for 8 stations × 6 weeks.
+## 📂 Main deliverables
 
-### Tests
+| File           | Purpose                                      |
+| -------------- | -------------------------------------------- |
+| `check.py`     | Main checker entry point                     |
+| `qc/`          | Individual quality-control modules           |
+| `flags.csv`    | Generated issue classifications and evidence |
+| `report.html`  | Printable network health report              |
+| `DECISIONS.md` | Five written engineering decisions           |
+| `EVIDENCE.md`  | Supporting observations and evidence         |
+| `tests/`       | Regression and fault-injection tests         |
+| `ai_logs/`     | Included AI development records              |
 
-```bash
-python tests/test_checker.py path/to/ridgeline_data_pack
-```
+**Note:** The original weather data pack is not included in this repository.
 
-1. **Original pack:** the 12 problems a careful person finds are all flagged, and no other exclude/correct flags appear.
-2. **Unseen pack:** `tests/inject_faults.py` copies the pack and plants 13 *new* faults in data that was clean:
-   - a 2-hour clock reset
-   - a 5 hPa pressure step
-   - an anemometer reporting mph
-   - a frozen thermometer
-   - a saturated humidity sensor
-   - a re-sent day
-   - a 20-hour gap
-   - a swapped-digit longitude
-   - a blocked rain gauge and its dump
-   - a sun-heated shield
-   - a covered sunlight sensor
-   - a sensor error code
+## ⚖️ Engineering limitations and future improvements
 
-   The test checks that all 13 are found and that the original problems are still found. Current result: **37/37, 0 unexpected**.
+This project is a practical quality-control prototype, not a complete automated weather-data correction platform.
+
+Current limitations include:
+
+- Corrections are reported but a corrected dataset is not generated.
+- Gradual sensor drift is harder to identify than sudden changes.
+- Neighbour comparisons currently use the available station network rather than selecting the nearest similar stations.
+- Validation has been performed on one real data pack and synthetic injected faults.
+- Thresholds should be evaluated against additional seasons and weather conditions.
+
+Potential future improvements include corrected-data exports, configurable station-neighbour selection, broader seasonal validation, and additional sensor-drift detection.
+
+## 🎯 What I learned
+
+This project strengthened my understanding of:
+
+- Python programming and modular code design.
+- Working with real-world weather and time-series data.
+- Investigating anomalies using multiple sources of evidence.
+- Designing tests for both known and previously unseen faults.
+- Using AI tools effectively for research and development while independently evaluating their suggestions.
+- Making engineering decisions that balance data quality with the risk of removing valid observations.
 
 ---
 
-## 2. What each check does
+**Built by Kishan Jangid**
 
-The order matters. **Time is fixed first**, because every later check compares stations at
-the same moment. Single-station faults are found next and hidden from the reference. The
-neighbour comparison runs last, twice: the second pass removes the first pass's faults from
-the reference, so two faulty neighbours cannot make a good station look bad.
-
-| Stage | Check | How | Action |
-|---|---|---|---|
-| Time | Re-sent rows | rows with the same timestamp *and* identical values as earlier rows | correct (drop copy) |
-| Time | Logger clock vs GPS | `$GPRMC` time vs the logger stamp, using valid checksum and fix status only; split at backward jumps; a constant-offset segment ≥ 2 min becomes a correction | correct |
-| Time | Sun as a second clock | GHI-weighted daily centroid vs solar noon, compared with the other stations; confirms GPS corrections, replaces them when GPS is missing, flags 3+ days in a row out of step | correct / exclude |
-| Time | Gaps | missing ≥ 1 h against the network's time span; says whether the GPS log is silent too | exclude |
-| Metadata | Position | median GPS position vs `stations.csv`; > 300 m is flagged, swapped digits are spotted | correct |
-| Metadata | Elevation, pressure level, GPS link | GGA altitude vs elevation; pressure vs standard atmosphere; checksum failure rate > 2 % | correct / keep |
-| Single | Impossible values and error codes | physical ranges; codes such as 85 °C (DS18B20 power-on), −40, −127, −9999 | exclude |
-| Single | Spikes | one reading that jumps and comes straight back (temperature 8 °C, RH 30 %, pressure 4 hPa) | exclude |
-| Single | Flat lines | identical readings for ≥ 3 h (sunlight: 0 in daylight ≥ 2 h) while the neighbours keep changing | exclude |
-| Neighbours | Pressure step | reduce all stations to this height; change point in the hourly difference; must be ≥ 1.5 hPa and happen within two readings (fronts are gradual) | correct (offset) |
-| Neighbours | Wind scale | change point in log(station / neighbours' median); ≥ 30 % for 2+ days; factor checked against unit mix-ups (3.6, 1.609, 1.852) | correct (factor) |
-| Neighbours | Temperature, daytime only | daily daytime vs night-time difference to the lapse-rate-adjusted neighbours, sunny days only; daytime moves ≥ 1 °C while nights move < 30 % of that → sun heating the sensor | exclude |
-| Neighbours | Temperature offset | as for pressure, a sharp whole-day step ≥ 1.5 °C | correct |
-| Neighbours | Humidity | ≥ 98 % for 3+ h while neighbours' median ≤ 85 %; slow calibration shifts ≥ 10 points | exclude |
-| Neighbours | Rain | 0 mm on days most neighbours are clearly wet (blocked gauge); 10-min totals ≥ 5 mm nobody else saw (dump); local showers backed by own humidity (keep); precipitation below −2 °C (snow, keep) | exclude / keep |
-| Neighbours | Sunlight | above the clear-sky limit; dark in daylight; change in daily ratio | exclude |
-| Keep | High station | a station ≥ 500 m above the rest that is colder, windier or sunnier by about what height explains | keep |
-
-All thresholds are in `qc/config.py`, each with its reason.
-
-## 3. Assumptions I made where the brief is open
-
-- **`start_utc`/`end_utc` are true UTC after clock correction.** For S06, the note also gives the raw logger stamps that need shifting.
-- **Missing data uses `exclude`.** Nothing exists to keep or correct.
-- **Which side of a step is "right":** the period that agrees best with the network. For S02 that is *before* the board swap. The teacher's "a bit off" before the swap is not supported by the data.
-- **Daytime problems are flagged for the whole period**, with the note saying nights are fine. `flags.csv` has no column for "daytime only".
-- **"keep" rows** are used sparingly, for things a reader might wrongly "fix": S01 being cold, windy and sunny, snow in S01's gauge, S02's noisy GPS link.
-- **The maintenance log is not parsed by the code** (free text, different every time). I used it to check the flags, and the report says where it was wrong.
-- **Days for daily checks run from local solar midnight**, not UTC midnight. In Colorado the afternoon sun runs past 00:00 UTC.
-
-## 4. What I did not get to
-
-- The checker *describes* corrections but does not write a corrected data set.
-- S04's 33 mm dump is excluded. Spreading it back over 29 March to 1 April using the neighbours' pattern would rescue the total.
-- Only sharp steps are corrected. A slow drift (a sensor ageing) would only be caught as a daytime or humidity shift.
-- The reference is the median of *all* other stations. With 500 stations it should be the nearest similar ones.
-- Validation is one real pack plus synthetic faults. Thresholds would need re-checking on another season (snow, summer storms).
-
-## 5. Troubleshooting: Python crashes on some Intel PCs
-
-While building this, Python crashed at random on the development PC (Intel Core i9-13900K):
-"access violation", "unknown opcode", impossible `TypeError`s. A plain Python stress test
-with none of this code crashed the same way. Pinning Python to the CPU's efficiency cores
-stopped it (10/10 clean runs). This matches the known instability of Intel 13th/14th-gen
-desktop CPUs. The fix is a BIOS update with Intel's microcode 0x12F or later, or a warranty
-replacement. `run.ps1` uses the efficiency cores automatically on these CPUs and retries
-after a crash. The checker itself is deterministic: same pack, same `flags.csv`.
-
-## 6. Layout
-
-```
-check.py              entry point: load -> time -> metadata -> single -> neighbours -> flags.csv
-qc/config.py          thresholds with reasons
-qc/io.py              reading stations.csv, data/*.csv, gps/*.nmea (tolerant of odd rows)
-qc/timecheck.py       re-sent rows, GPS clock model, sun timing, gaps
-qc/metadata.py        position, elevation, pressure level, GPS link health
-qc/single.py          ranges, error codes, spikes, flat lines
-qc/neighbours.py      pressure, wind, temperature, humidity, rain, sunlight, "keep" rules
-qc/solar.py           sun position (NOAA approximation)
-qc/flags.py           Flag record, merging, writing flags.csv
-tests/                test_checker.py, inject_faults.py
-```
+*AI-assisted research. Evidence-driven engineering. Human-led decisions.*
